@@ -52,11 +52,13 @@ public:
     }
 
     void displayCase() {
-        cout << "\nCase ID: " << caseID << endl;
+        cout << "\n----------------------\n";
+        cout << "Case ID: " << caseID << endl;
         displayInfo();
         cout << "Emergency Type: " << emergencyType << endl;
         cout << "Priority: " << priority << endl;
         cout << "Status: " << status << endl;
+        cout << "----------------------\n";
     }
 };
 
@@ -66,6 +68,8 @@ private:
     vector<EmergencyCase> cases;
 
 public:
+
+    // Add New Case
     void addCase() {
         int id, age;
         string name, type, priority;
@@ -73,15 +77,23 @@ public:
         cout << "Enter Case ID: ";
         cin >> id;
 
-        cout << "Enter Patient Name: ";
+        for (auto &c : cases) {
+            if (c.getID() == id) {
+                cout << "ID Already Exists!\n";
+                return;
+            }
+        }
+
         cin.ignore();
+
+        cout << "Enter Patient Name: ";
         getline(cin, name);
 
         cout << "Enter Age: ";
         cin >> age;
+        cin.ignore();
 
         cout << "Enter Emergency Type: ";
-        cin.ignore();
         getline(cin, type);
 
         cout << "Enter Priority (Critical/High/Normal): ";
@@ -94,6 +106,7 @@ public:
         cout << "\nCase Added Successfully!\n";
     }
 
+    // Display All Cases
     void displayCases() {
         if (cases.empty()) {
             cout << "\nNo Cases Available.\n";
@@ -105,8 +118,10 @@ public:
         }
     }
 
+    // Search Case
     void searchCase() {
         int id;
+
         cout << "Enter Case ID: ";
         cin >> id;
 
@@ -120,6 +135,7 @@ public:
         cout << "Case Not Found.\n";
     }
 
+    // Update Case Status
     void updateCase() {
         int id;
         string newStatus;
@@ -131,7 +147,9 @@ public:
             if (c.getID() == id) {
                 cout << "Enter New Status: ";
                 cin >> newStatus;
+
                 c.updateStatus(newStatus);
+
                 cout << "Status Updated Successfully!\n";
                 return;
             }
@@ -140,8 +158,10 @@ public:
         cout << "Case Not Found.\n";
     }
 
+    // Delete Case
     void deleteCase() {
         int id;
+
         cout << "Enter Case ID: ";
         cin >> id;
 
@@ -156,6 +176,7 @@ public:
         cout << "Case Not Found.\n";
     }
 
+    // Main Menu
     void showMenu() {
         int choice;
 
@@ -167,26 +188,47 @@ public:
             cout << "4. Update Case Status\n";
             cout << "5. Delete Case\n";
             cout << "6. Exit\n";
-            cout << "Choose an option: ";
 
+            cout << "Choose an option: ";
             cin >> choice;
 
             switch (choice) {
-                case 1: addCase(); break;
-                case 2: displayCases(); break;
-                case 3: searchCase(); break;
-                case 4: updateCase(); break;
-                case 5: deleteCase(); break;
-                case 6: cout << "Thank You!\n"; break;
-                default: cout << "Invalid Choice!\n";
+                case 1:
+                    addCase();
+                    break;
+
+                case 2:
+                    displayCases();
+                    break;
+
+                case 3:
+                    searchCase();
+                    break;
+
+                case 4:
+                    updateCase();
+                    break;
+
+                case 5:
+                    deleteCase();
+                    break;
+
+                case 6:
+                    cout << "Thank You!\n";
+                    break;
+
+                default:
+                    cout << "Invalid Choice!\n";
             }
 
         } while (choice != 6);
     }
 };
 
+// Main Function
 int main() {
     EmergencySystem system;
+
     system.showMenu();
 
     return 0;
